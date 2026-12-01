@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/chain-Elysium%2099901-15110E?style=flat-square" alt="Chain: Elysium 99901">
   <img src="https://img.shields.io/badge/settlement-USDC-F9B11F?style=flat-square" alt="Settlement: USDC">
   <img src="https://img.shields.io/badge/token-%24HORA-F1A306?style=flat-square" alt="Token: $HORA">
-  <img src="https://img.shields.io/badge/status-pre--launch-8A5300?style=flat-square" alt="Status: pre-launch">
+  <img src="https://img.shields.io/badge/%24HORA-live%20on%20Elysium-F1A306?style=flat-square" alt="$HORA: live on Elysium">
   <img src="https://img.shields.io/badge/contracts-unaudited-FF6A2B?style=flat-square" alt="Contracts: unaudited">
 </p>
 
@@ -81,7 +81,7 @@ A tie refunds both sides, so a line that ties often makes a dead market. The 24-
 - Anything outside Hyperliquid's own 4% per hour cap is rejected as a broken feed.
 - **Two guardians**, on separate keys and separate machines, compare every proposal with Hyperliquid's record during a **10-minute window**.
 - A print nobody disputed becomes final when the window passes. A disputed print never counts for any line or settlement.
-- Every proposal, its source value and its final time is public on the **Print Log** at [app.horarate.tech/guard](https://app.horarate.tech/guard).
+- Every proposal, its source value and its final time will be public on the **Print Log** at [app.horarate.tech/guard](https://app.horarate.tech/guard) from the first mainnet print.
 
 ### 4. A fee that protects the right side
 
@@ -103,7 +103,7 @@ A round refunds every caller in full, with no fee, when:
 - only one side has calls when the round locks,
 - the print equals the line exactly (a tie),
 - no final print exists 24 hours after hour T,
-- the market is delisted while the round is open.
+- the market is delisted before the round's print is final.
 
 Refunds are claimed exactly like payouts.
 
@@ -121,7 +121,7 @@ Up now at [app.horarate.tech/bill](https://app.horarate.tech/bill).
 
 ### 7. Built for agents
 
-Keyless reads and unsigned calldata. Hora Rates never holds a key and never signs for anyone.
+Keyless reads and unsigned calldata. Hora Rates never holds a key and never signs for anyone. The Bill endpoints answer today; the round, print and guard reads and the MCP tools answer once the contracts are on Elysium mainnet.
 
 | Surface | What it gives |
 |---|---|
@@ -144,6 +144,8 @@ Ask an agent "what does 100 USDC on BELOW return right now" and it reads the liv
 
 - Rounds hold **only callers' USDC**. No protocol funds sit in a round and none can be lent out.
 - **Claims and refunds can never be paused.** Pausing stops new calls only.
+- A round's fee rate is **fixed at its first call**, so a later fee change can never reach an open round.
+- An **emergency key** can freeze new prints or remove one guardian at once, never the last. It cannot move funds, change a fee or add anyone; only the timelock unfreezes.
 - Calls are capped at **1 to 5,000 USDC per wallet per round** until an external audit is published.
 - Fee changes, new markets and new guardians pass a **48-hour timelock**.
 - The contracts are **unaudited** until an audit is published, and the app says so on the call sheet.
@@ -160,16 +162,17 @@ A perp is listed only when its prints actually move: **7-day tie rate under 5%**
 
 | Feature | Status |
 |---|---|
-| HoraOracle: keeper proposals, two guardians, 10-minute dispute window | ✅ Built, 22 Foundry tests incl. fuzz |
+| HoraOracle: keeper proposals, two guardians, 10-minute dispute window | ✅ Built, 31 Foundry tests incl. 10k-run fuzz, independent review with every fix tested |
 | HoraRounds: hourly USDC rounds, capped fee, refunds, claim all | ✅ Built |
 | HoraStake: tiers, USDC rewards, 7-day cooldown | ✅ Built |
 | HoraSplitter (50 / 20 / 20 / 10) and HoraTimelock (48h) | ✅ Built |
-| Keeper, guardians and settler | ✅ Built, replayed against real Hyperliquid prints |
+| Keeper, guardians and settler | ✅ Built, full launch rehearsed on a fork of Elysium mainnet (46 checks, real USDC, real prints) |
 | App: Rounds, call sheet, Calls, Bill, Guard, Stake | ✅ Built, [app.horarate.tech](https://app.horarate.tech) online |
-| The Funding Bill (market + account) | 🟢 Up now |
-| MCP, keyless API, skill.md, llms.txt | 🟢 Up now |
+| The Funding Bill (market + account) and `/api/bill` | 🟢 Up now |
+| skill.md, llms.txt | 🟢 Up now |
+| MCP tools, rounds / prints / guard API, Print Log data | ⏳ Answer once the contracts are on mainnet |
 | Contracts on Elysium mainnet | ⏳ Next |
-| $HORA fair launch on Montra | ⏳ Next |
+| $HORA fair launch on Montra | 🟢 Live, CA `0x7873a47fe4622c80ea992A1b7Aaaec7AA228f0d1` |
 | Hour Bonus releases, featured hour | 🗺️ Phase 2 |
 | Reader levels, badges, Weekly Desk board | 🗺️ Phase 2 |
 | HYPE zap, Bill alerts, CSV export, sponsored hours | 🗺️ Phase 2 |
@@ -188,7 +191,7 @@ A perp is listed only when its prints actually move: **7-day tie rate under 5%**
 | **Supply** | 1,000,000,000, fixed, 18 decimals |
 | **Distribution** | 100% on the launchpad curve. No team allocation, no presale, no private round, no unlock schedule |
 | **Mint after launch** | None |
-| **Contract** | `[paste CA here]` (announced from @horarate, in the app and on horarate.tech) |
+| **Contract** | `0x7873a47fe4622c80ea992A1b7Aaaec7AA228f0d1` on Elysium (chain 99901), also pinned on horarate.tech and in the app |
 
 **What $HORA does:** lower round fees (3% down to 1.5%), higher per-round caps (up to 25,000 USDC), a USDC share of every round fee, market proposals and votes, the featured-hour vote, Bill alerts, CSV export and the high-rate API.
 
@@ -223,7 +226,7 @@ Mainnet addresses are posted here, in the app and in the docs before the first r
 
 ## Disclaimer
 
-Hora Rates is pre-launch. Rounds carry the risk of losing the full amount called. Past funding behaviour does not predict future prints. Nothing here is financial, investment, legal or tax advice. $HORA is a utility token for fee tiers, caps, votes and data access within the product; it confers no ownership, profit share or claim on any entity or asset. Protocol rewards depend on usage and can be zero. Burns are a protocol mechanism, not a payment to holders. Rounds are not offered where this kind of product is restricted. The contracts are unaudited until an audit is published.
+$HORA is live on Elysium. Rounds open once the contracts are on Elysium mainnet. Rounds carry the risk of losing the full amount called. Past funding behaviour does not predict future prints. Nothing here is financial, investment, legal or tax advice. $HORA is a utility token for fee tiers, caps, votes and data access within the product; it confers no ownership, profit share or claim on any entity or asset. Protocol rewards depend on usage and can be zero. Burns are a protocol mechanism, not a payment to holders. Rounds are not offered where this kind of product is restricted. The contracts are unaudited until an audit is published.
 
 Hora Rates is a community project. It is not affiliated with, endorsed by or sponsored by Hyperliquid, Kinetiq, Elysium or Montra.
 
