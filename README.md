@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/chain-Elysium%2099901-15110E?style=flat-square" alt="Chain: Elysium 99901">
   <img src="https://img.shields.io/badge/settlement-USDC-F9B11F?style=flat-square" alt="Settlement: USDC">
   <img src="https://img.shields.io/badge/token-%24HORA-F1A306?style=flat-square" alt="Token: $HORA">
-  <img src="https://img.shields.io/badge/%24HORA-live%20on%20Elysium-F1A306?style=flat-square" alt="$HORA: live on Elysium">
+  <img src="https://img.shields.io/badge/mainnet-live%20on%20Elysium-F1A306?style=flat-square" alt="Live on Elysium mainnet">
   <img src="https://img.shields.io/badge/contracts-unaudited-FF6A2B?style=flat-square" alt="Contracts: unaudited">
 </p>
 
@@ -81,7 +81,7 @@ A tie refunds both sides, so a line that ties often makes a dead market. The 24-
 - Anything outside Hyperliquid's own 4% per hour cap is rejected as a broken feed.
 - **Two guardians**, on separate keys and separate machines, compare every proposal with Hyperliquid's record during a **10-minute window**.
 - A print nobody disputed becomes final when the window passes. A disputed print never counts for any line or settlement.
-- Every proposal, its source value and its final time will be public on the **Print Log** at [app.horarate.tech/guard](https://app.horarate.tech/guard) from the first mainnet print.
+- Every proposal, its source value and its final time is public on the **Print Log** at [app.horarate.tech/guard](https://app.horarate.tech/guard).
 
 ### 4. A fee that protects the right side
 
@@ -121,7 +121,7 @@ Up now at [app.horarate.tech/bill](https://app.horarate.tech/bill).
 
 ### 7. Built for agents
 
-Keyless reads and unsigned calldata. Hora Rates never holds a key and never signs for anyone. The Bill endpoints answer today; the round, print and guard reads and the MCP tools answer once the contracts are on Elysium mainnet.
+Keyless reads and unsigned calldata. Hora Rates never holds a key and never signs for anyone. Every read below answers live from Elysium mainnet.
 
 | Surface | What it gives |
 |---|---|
@@ -170,8 +170,8 @@ A perp is listed only when its prints actually move: **7-day tie rate under 5%**
 | App: Rounds, call sheet, Calls, Bill, Guard, Stake | ✅ Built, [app.horarate.tech](https://app.horarate.tech) online |
 | The Funding Bill (market + account) and `/api/bill` | 🟢 Up now |
 | skill.md, llms.txt | 🟢 Up now |
-| MCP tools, rounds / prints / guard API, Print Log data | ⏳ Answer once the contracts are on mainnet |
-| Contracts on Elysium mainnet | ⏳ Next |
+| MCP tools, rounds / prints / guard API, Print Log data | 🟢 Up now |
+| Contracts on Elysium mainnet | 🟢 Live since 2 Dec 2026 (block 14711740), 32 / 32 checks, bytecode = source |
 | $HORA fair launch on Montra | 🟢 Live, CA `0x7873a47fe4622c80ea992A1b7Aaaec7AA228f0d1` |
 | Hour Bonus releases, featured hour | 🗺️ Phase 2 |
 | Reader levels, badges, Weekly Desk board | 🗺️ Phase 2 |
@@ -203,13 +203,13 @@ A perp is listed only when its prints actually move: **7-day tie rate under 5%**
 
 | Contract | Role |
 |---|---|
-| **HoraOracle** | Hyperliquid's hourly prints, guarded: keeper proposes, guardians dispute, `line()` averages the 24 final prints |
-| **HoraRounds** | One USDC round per market per hour: `call`, `settle`, `claim`, capped fee, every refund path |
-| **HoraStake** | Stake $HORA, carry a tier, receive the stakers' share of fees in USDC |
-| **HoraSplitter** | Splits every fee 50 / 20 / 20 / 10, every transfer an on-chain event |
-| **HoraTimelock** | Every owner action waits 48 hours in public |
+| **HoraOracle** `0x08db998Bd0d0F4f7F6e3D35674405d9f61A3a982` | Hyperliquid's hourly prints, guarded: keeper proposes, guardians dispute, `line()` averages the 24 final prints |
+| **HoraRounds** `0x54292C3c43566e9E8135DA051493afD335c07011` | One USDC round per market per hour: `call`, `settle`, `claim`, capped fee, every refund path |
+| **HoraStake** `0x478FcF456Fd80Dc029cE84ee17cEd933Dd68aCDD` | Stake $HORA, carry a tier, receive the stakers' share of fees in USDC |
+| **HoraSplitter** `0xA1f945F5CDd9222e06f0d590BC838B3B5eB76049` | Splits every fee 50 / 20 / 20 / 10, every transfer an on-chain event |
+| **HoraTimelock** `0x5EDA90C2A576CaCa13eC23495f8272ce91607ef0` | Every owner action waits 48 hours in public |
 
-Mainnet addresses are posted here, in the app and in the docs before the first round opens.
+All on Elysium mainnet (chain 99901). The same addresses are pinned on [horarate.tech/docs](https://horarate.tech/docs) and in the app.
 
 ---
 
@@ -226,7 +226,7 @@ Mainnet addresses are posted here, in the app and in the docs before the first r
 
 ## Disclaimer
 
-$HORA is live on Elysium. Rounds open once the contracts are on Elysium mainnet. Rounds carry the risk of losing the full amount called. Past funding behaviour does not predict future prints. Nothing here is financial, investment, legal or tax advice. $HORA is a utility token for fee tiers, caps, votes and data access within the product; it confers no ownership, profit share or claim on any entity or asset. Protocol rewards depend on usage and can be zero. Burns are a protocol mechanism, not a payment to holders. Rounds are not offered where this kind of product is restricted. The contracts are unaudited until an audit is published.
+Hora Rates is live on Elysium mainnet. The contracts are unaudited until an audit is published, and calls are capped at 5,000 USDC per wallet per round until then. Rounds carry the risk of losing the full amount called. Past funding behaviour does not predict future prints. Nothing here is financial, investment, legal or tax advice. $HORA is a utility token for fee tiers, caps, votes and data access within the product; it confers no ownership, profit share or claim on any entity or asset. Protocol rewards depend on usage and can be zero. Burns are a protocol mechanism, not a payment to holders. Rounds are not offered where this kind of product is restricted. The contracts are unaudited until an audit is published.
 
 Hora Rates is a community project. It is not affiliated with, endorsed by or sponsored by Hyperliquid, Kinetiq, Elysium or Montra.
 
